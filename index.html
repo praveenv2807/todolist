@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberTask Pro - Advanced Task Engine</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Canvas Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <div class="glow-bg"></div>
+
+  <main class="app-card">
+    <header>
+      <div class="brand">
+        <span class="icon">⚡</span>
+        <div>
+          <h1>Task Hub</h1>
+          <p id="currentDate">Loading date...</p>
+        </div>
+      </div>
+      <div class="progress-bar-container">
+        <div class="progress-info">
+          <span>Progress</span>
+          <span id="progressText">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls & Filters Bar -->
+    <section class="controls-bar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Search tasks...">
+      </div>
+      
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Done</button>
+      </div>
+    </section>
+
+    <!-- Input Form -->
+    <form id="taskForm" class="task-form">
+      <div class="input-row">
+        <input type="text" id="taskInput" placeholder="What needs to be done?" required maxlength="80">
+        <button type="submit" id="addBtn">
+          <span>+ Add</span>
+        </button>
+      </div>
+      
+      <div class="meta-row">
+        <select id="categorySelect">
+          <option value="Work">💼 Work</option>
+          <option value="Personal" selected>👤 Personal</option>
+          <option value="Urgent">🔥 Urgent</option>
+          <option value="Health">💪 Health</option>
+        </select>
+
+        <select id="prioritySelect">
+          <option value="Low">🟢 Low</option>
+          <option value="Medium" selected>🟡 Medium</option>
+          <option value="High">🔴 High</option>
+        </select>
+
+        <input type="date" id="dueDateInput">
+      </div>
+    </form>
+
+    <!-- Task List -->
+    <ul id="taskList" class="task-list"></ul>
+
+    <!-- Footer Stats -->
+    <footer>
+      <span id="taskStats">0 tasks remaining</span>
+      <div class="action-links">
+        <button id="clearCompletedBtn">Clear Completed</button>
+        <button id="clearAllBtn">Clear All</button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
